@@ -1,0 +1,7 @@
+- [x] Add formatExpiryDate helper function to script.js
+- [x] Update displayPreviousProducts to use formatExpiryDate for expiry date
+- [x] Update displayTransferredProducts to use formatExpiryDate for expiry date
+- [x] Update scan QR code display to use formatExpiryDate for expiry date
+- [x] Update manual product ID display to use formatExpiryDate for expiry date
+- [x] Update server.js validation for add product based on producer type
+- [x] Update client-side form to set required fields dynamically based on producer type

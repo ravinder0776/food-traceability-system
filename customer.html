@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer View</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Customer Dashboard</h1>
+        <button id="scanBtn">Scan QR Code</button>
+        <br><br>
+        <label for="manualProductId">Product ID:</label>
+        <input type="text" id="manualProductId" placeholder="Enter Product ID">
+        <button id="manualBtn">Submit</button>
+        <video id="scanVideo" style="display:none; width:300px; height:200px;"></video>
+        <canvas id="scanCanvas" style="display:none;"></canvas>
+        <div id="productDetails"></div>
+        <p id="message"></p>
+        <a href="index.html">
+            <button id="backHomeBtn">Back to Home</button>
+        </a>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

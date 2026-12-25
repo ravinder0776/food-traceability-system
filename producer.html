@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producer Login</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Producer Login</h1>
+        <form id="producerLoginForm">
+            <label for="username">Username:</label>
+            <input type="text" id="username" required>
+            <label for="password">Password:</label>
+            <input type="password" id="password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p id="message"></p>
+        <p>New producer? <a href="register.html">Register here</a></p>
+        <a href="index.html">Back to Home</a>
+    </div>
+    <div class="container" id="dashboard" style="display: none;">
+        <h1>Producer Dashboard</h1>
+        <form id="productForm">
+            <label for="productName">Product Name:</label>
+            <input type="text" id="productName" required oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" >
+            <label for="producerName">Producer Name:</label>
+            <input type="text" id="producerName" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')">
+            <label for="productionDate">Production Date:</label>
+            <input type="date" id="productionDate" readonly required>
+            <label for="expiryDate">Expiry Date:</label>
+            <input type="date" id="expiryDate">
+            <label for="freshnessDays">Freshness Days:</label>
+            <input type="number" id="freshnessDays" min="0" required>
+            <label for="village">Village:</label>
+            <input type="text" id="village" readonly>
+            <label for="mandal">Mandal:</label>
+            <input type="text" id="mandal" readonly>
+            <label for="district">District:</label>
+            <input type="text" id="district" readonly>
+            <label for="state">State:</label>
+            <input type="text" id="state" readonly>
+            <input type="file" id="image" accept="image/*" style="display:none;">
+            <button type="button" id="captureBtn">Capture Product Image</button>
+            <video id="video" style="display:none; width:300px; height:200px;"></video>
+            <canvas id="canvas" style="display:none;"></canvas>
+            <label for="certificate">Certificate:</label>
+            <input type="file" id="certificate" accept="image/*">
+            <button type="submit">Add Product</button>
+            <p id="formMessage" style="color: red;"></p>
+        </form>
+        <div id="qrCode"></div>
+        <div id="productsList"></div>
+        <div id="transferForm" style="display: none;">
+            <h3>Transfer Product</h3>
+            <input type="hidden" id="transferProductId">
+            <label for="transferToUser">Transfer to User:</label>
+            <input type="text" id="transferToUser" required oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')">
+            <label for="transferLocation">Location:</label>
+            <input type="text" id="transferLocation" required>
+            <button id="submitTransferBtn">Transfer</button>
+            <button id="cancelTransferBtn">Cancel</button>
+        </div>
+        <p id="dashboardMessage"></p>
+        <button id="logoutBtn">Logout</button>
+        <a href="index.html">
+            <button id="backHomeBtn">Back to Home</button>
+        </a>
+    </div>
+        <div class="profile-container">
+            <div id="profileIcon">👤</div>
+            <div id="profileDropdown" class="dropdown">
+                <div id="profileView">
+                    <p><strong>Username:</strong> <span id="profileUsername"></span></p>
+                    <p><strong>Type:</strong> <span id="profileType"></span></p>
+                    <button id="editProfileBtn">Edit Profile</button>
+                </div>
+                <div id="profileEdit" style="display: none;">
+                    <label>Username: <input type="text" id="editUsername"></label><br>
+                    <label>Old Password: <input type="password" id="editOldPassword"></label><br>
+                    <label>New Password: <input type="password" id="editPassword"></label><br>
+                    <label>Type: <select id="editType"><option value="farmer">Farmer</option><option value="manufacturer">Manufacturer</option></select></label><br>
+                    <button id="saveProfileBtn">Save</button>
+                    <button id="cancelEditBtn">Cancel</button>
+                </div>
+            </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

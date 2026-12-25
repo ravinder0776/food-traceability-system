@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Vendor Login</h1>
+        <form id="vendorLoginForm">
+            <label for="username">Username:</label>
+            <input type="text" id="username" required>
+            <button type="submit">Login</button>
+        </form>
+        <p id="message"></p>
+        <a href="index.html">Back to Home</a>
+    </div>
+    <div class="container" id="dashboard" style="display: none;">
+        <h1>Vendor Dashboard</h1>
+        <div id="productsList"></div>
+        <p id="dashboardMessage"></p>
+        <button id="logoutBtn">Logout</button>
+        <a href="index.html">
+            <button id="backHomeBtn">Back to Home</button>
+        </a>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
